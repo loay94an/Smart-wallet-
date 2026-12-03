@@ -841,7 +841,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+          <div className="tools-category-strip flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
             {[
               { id: 'all', label: isRTL ? '🌟 الكل' : 'All', count: tools.length },
               { id: 'fav', label: isRTL ? '⭐ المفضلة' : 'Favorites', count: favorites.length },
@@ -855,7 +855,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id as ToolCategory)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 border ${
+                className={`tool-category-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 border ${
                   activeCategory === cat.id
                     ? 'border-purple-500 bg-purple-600 text-white shadow-md shadow-purple-600/30'
                     : 'border-purple-900/40 bg-[#161633] text-purple-300 hover:border-purple-700/60'
@@ -871,33 +871,6 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
             ))}
           </div>
 
-          {/* Quick Favorites Bar if any and in 'all' view */}
-          {activeCategory === 'all' && favorites.length > 0 && !searchQuery && (
-            <div className="rounded-2xl border border-amber-500/20 bg-amber-950/10 p-3.5 space-y-2">
-              <span className="text-[11px] font-black text-amber-300 flex items-center gap-1.5">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                <span>{isRTL ? 'الأدوات المفضلة للوصول السريع' : 'Quick Access Favorites'}</span>
-              </span>
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                {favorites.map((favId) => {
-                  const favTool = tools.find((t) => t.id === favId);
-                  if (!favTool) return null;
-                  return (
-                    <button
-                      key={favId}
-                      type="button"
-                      onClick={() => setSelectedToolId(favId)}
-                      className="flex items-center gap-2 rounded-xl border border-purple-900/40 bg-[#181838] px-3 py-2 text-xs font-bold text-white hover:border-purple-500 whitespace-nowrap transition-all shadow-sm"
-                    >
-                      <span>{favTool.icon}</span>
-                      <span>{isRTL ? favTool.nameAr : favTool.nameEn}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
           {/* Tools Grid */}
           {filteredTools.length === 0 ? (
             <div className="rounded-2xl border border-purple-900/30 bg-[#14142d] p-12 text-center text-xs text-purple-300/60">
@@ -905,14 +878,14 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
               <p>{isRTL ? 'لم يتم العثور على أي أداة مطابقة للبحث' : 'No tools matched your search'}</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+            <div className="tools-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
               {filteredTools.map((tool) => {
                 const isFav = favorites.includes(tool.id);
                 return (
                   <div
                     key={tool.id}
                     onClick={() => setSelectedToolId(tool.id)}
-                    className="group relative rounded-2xl border border-purple-900/30 bg-[#14142d] p-3 transition-all duration-200 hover:border-purple-500 hover:bg-[#181838] hover:shadow-md hover:shadow-purple-950/50 cursor-pointer flex flex-col items-center text-center justify-between min-h-[110px]"
+                    className="tool-card group relative min-w-0 rounded-2xl border border-purple-900/30 bg-[#14142d] p-3 transition-all duration-200 hover:border-purple-500 hover:bg-[#181838] hover:shadow-md hover:shadow-purple-950/50 cursor-pointer flex flex-col items-center text-center justify-between min-h-[132px]"
                   >
                     {/* Favorite Button absolute top right */}
                     <button
@@ -930,7 +903,7 @@ export const ToolsPage: React.FC<ToolsPageProps> = ({
                         {tool.icon}
                       </div>
 
-                      <h3 className="text-xs font-black text-white group-hover:text-purple-300 transition-colors line-clamp-2 px-1">
+                      <h3 className="tool-card-title text-xs font-black text-white group-hover:text-purple-300 transition-colors line-clamp-3 px-1 break-words">
                         {isRTL ? tool.nameAr : tool.nameEn}
                       </h3>
                     </div>
