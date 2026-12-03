@@ -1,0 +1,1 @@
+Trigger the Android debug APK GitHub Release workflow for the current main branch.
