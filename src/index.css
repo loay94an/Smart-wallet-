@@ -417,3 +417,21 @@ button[class~="h-8"] {
   height: 2.25rem !important;
   min-height: 2.25rem !important;
 }
+
+
+/* Mobile layout corrections based on real-device screenshots. */
+.lock-pin-grid { direction:ltr !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.65rem !important; }
+.lock-pin-grid > button { width:100%; min-width:0; min-height:2.65rem; height:2.65rem !important; font-size:1rem; }
+.people-summary-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; align-items:stretch; gap:.5rem !important; }
+.people-summary-grid > div { min-width:0; min-height:4.9rem; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:.55rem .3rem !important; overflow:hidden; }
+.people-summary-grid > div > span:first-child { font-size:clamp(.55rem,2.2vw,.68rem); line-height:1.25; white-space:normal; overflow-wrap:anywhere; }
+.people-summary-grid > div > span:last-child { max-width:100%; font-size:clamp(.65rem,2.8vw,.88rem); line-height:1.25; overflow-wrap:anywhere; }
+.tools-category-strip { display:flex; flex-wrap:nowrap; align-items:stretch; overflow-x:auto; overflow-y:hidden; max-width:100%; padding:.15rem .1rem .55rem; scrollbar-width:thin; overscroll-behavior-inline:contain; }
+.tools-category-pill { flex:0 0 auto !important; width:max-content; max-width:none; white-space:nowrap; }
+.tools-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; align-items:stretch; gap:.7rem !important; }
+.tool-card { width:100%; min-height:8.25rem; overflow:hidden; padding:.8rem .55rem !important; }
+.tool-card > div:first-of-type { min-width:0; }
+.tool-card-title { width:100%; min-height:2.5rem; line-height:1.35; overflow-wrap:anywhere; word-break:normal; }
+.tool-card > button[title] { width:1.85rem; height:1.85rem; min-height:1.85rem; padding:.25rem; }
+@media (min-width:640px) { .tools-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; } }
+@media (min-width:900px) { .tools-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; } }
