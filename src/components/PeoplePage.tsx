@@ -749,7 +749,7 @@ export const PeoplePage: React.FC<PeoplePageProps> = ({
           </div>
 
           {/* Summary Row */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="people-summary-grid grid grid-cols-3 gap-2 sm:gap-3">
             <div className="rounded-2xl border border-red-500/20 bg-[#15152b] p-3 text-center">
               <span className="text-[10px] font-bold text-red-400 block">{isRTL ? '🔴 ديون عليك' : 'Debts You Owe'}</span>
               <span className="text-sm font-black text-red-400 mt-1 block">
