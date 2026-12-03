@@ -139,7 +139,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({ security, onUnlock, lang
               ))}
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5">
+            <div dir="ltr" className="lock-pin-grid grid grid-cols-3 gap-2.5">
               {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
                 <button
                   key={digit}
@@ -150,7 +150,14 @@ export const LockScreen: React.FC<LockScreenProps> = ({ security, onUnlock, lang
                   {digit}
                 </button>
               ))}
-              <div />
+              <button
+                type="button"
+                onClick={handleBackspace}
+                aria-label={isRTL ? 'حذف آخر رقم' : 'Delete last digit'}
+                className="flex h-10 items-center justify-center rounded-xl border border-purple-900/50 bg-purple-950/40 text-purple-300 transition-all hover:bg-red-600/40 active:scale-95"
+              >
+                <Delete className="h-5 w-5" />
+              </button>
               <button
                 type="button"
                 onClick={() => handlePinDigit('0')}
@@ -158,13 +165,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({ security, onUnlock, lang
               >
                 0
               </button>
-              <button
-                type="button"
-                onClick={handleBackspace}
-                className="flex h-10 items-center justify-center rounded-xl border border-purple-900/50 bg-purple-950/40 text-purple-300 transition-all hover:bg-red-600/40 active:scale-95"
-              >
-                <Delete className="h-5 w-5" />
-              </button>
+              <div aria-hidden="true" />
             </div>
           </div>
         )}
