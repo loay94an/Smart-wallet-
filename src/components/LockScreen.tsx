@@ -145,7 +145,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({ security, onUnlock, lang
                   key={digit}
                   type="button"
                   onClick={() => handlePinDigit(digit)}
-                  className="flex h-11 items-center justify-center rounded-xl border border-purple-900/50 bg-purple-950/30 text-xl font-bold text-purple-100 transition-all hover:bg-purple-600 active:scale-95 active:bg-purple-700"
+                  className="flex h-10 items-center justify-center rounded-xl border border-purple-900/50 bg-purple-950/30 text-xl font-bold text-purple-100 transition-all hover:bg-purple-600 active:scale-95 active:bg-purple-700"
                 >
                   {digit}
                 </button>
@@ -154,14 +154,14 @@ export const LockScreen: React.FC<LockScreenProps> = ({ security, onUnlock, lang
               <button
                 type="button"
                 onClick={() => handlePinDigit('0')}
-                className="flex h-14 items-center justify-center rounded-2xl border border-purple-900/50 bg-purple-950/30 text-2xl font-bold text-purple-100 transition-all hover:bg-purple-600 active:scale-95 active:bg-purple-700"
+                className="flex h-10 items-center justify-center rounded-xl border border-purple-900/50 bg-purple-950/30 text-xl font-bold text-purple-100 transition-all hover:bg-purple-600 active:scale-95 active:bg-purple-700"
               >
                 0
               </button>
               <button
                 type="button"
                 onClick={handleBackspace}
-                className="flex h-14 items-center justify-center rounded-2xl border border-purple-900/50 bg-purple-950/40 text-purple-300 transition-all hover:bg-red-600/40 active:scale-95"
+                className="flex h-10 items-center justify-center rounded-xl border border-purple-900/50 bg-purple-950/40 text-purple-300 transition-all hover:bg-red-600/40 active:scale-95"
               >
                 <Delete className="h-5 w-5" />
               </button>
